@@ -1,0 +1,159 @@
+syntax = "proto3";
+
+package spiketrade.proto;
+
+option java_package = "com.spiketrade.proto";
+option java_outer_classname = "SpikeSignalsProto";
+
+// Technical indicators
+message Indicators {
+  // Legacy indicators (keep for backward compatibility)
+  double rsi = 1;
+  double obv = 2;
+  double mfi = 3;
+  double vwap = 4;
+  double bollinger_upper = 5;
+  double bollinger_lower = 6;
+  double bollinger_position = 7;
+  double percent_b = 8;
+  double price_roc = 9;
+  double rsi_roc = 10;
+  double obv_roc = 11;
+  double mfi_roc = 12;
+  double bollinger_pos_roc = 13;
+  double percent_b_roc = 14;
+  double vwap_roc = 15;
+  double volume_roc = 16;
+  
+  // NEW INDICATORS for high volatility, low-priced stocks
+  // MACD (Moving Average Convergence Divergence)
+  double macd_line = 17;
+  double macd_signal = 18;
+  double macd_histogram = 19;
+  
+  // EMA (Exponential Moving Average) - multiple periods
+  double ema_9 = 20;
+  double ema_20 = 21;
+  double ema_50 = 22;
+  
+  // Stochastic Oscillator
+  double stoch_k = 23;  // %K line
+  double stoch_d = 24;  // %D line (signal)
+  
+  // Relative Volume
+  double rvol = 25;
+  
+  // Volume Spike Detection
+  bool volume_spike = 26;
+  double volume_ratio = 27;
+}
+message IndicatorStreamRequest {
+    repeated string symbols = 1;
+}
+
+message IndicatorUpdate {
+    string symbol = 1;
+    double rsi = 2;
+    double price_roc = 3;
+    double volume_roc = 4;
+    double obv = 5;
+    double mfi = 6;
+    double bollinger_position = 7;
+    double percent_b = 8;
+    double vwap = 9;
+    
+    // NEW INDICATORS
+    double macd_histogram = 10;
+    double ema_9 = 11;
+    double ema_20 = 12;
+    double ema_50 = 13;
+    double stoch_k = 14;
+    double stoch_d = 15;
+    double rvol = 16;
+    bool volume_spike = 17;
+}
+// Spike record
+message SpikeRecord {
+  int64 timestamp_ms = 1;
+  string symbol = 2;
+  string spike_type = 3;
+  double magnitude = 4;
+  int32 duration = 5;
+  double price_at_spike = 6;
+  int64 volume_at_spike = 7;
+  double rsi_at_spike = 8;
+  double bollinger_position = 9;
+  double market_volatility = 10;
+  int32 time_of_day = 11;
+  int32 day_of_week = 12;
+  
+  Indicators indicators = 13;
+  
+  bool outcome_profitable = 14;
+  double outcome_score = 15;
+  double statistical_z_score = 16;
+  string trend_context = 17;
+  double spike_quality_score = 18;
+  
+  bool is_root_spike = 19;
+  double root_spike_score = 20;
+  bool used_for_signal = 21;
+}
+
+// Buy signal message
+message BuySignal {
+  int64 timestamp_ms = 1;
+  string symbol = 2;
+  double price = 3;
+  double signal_probability = 4;
+  Indicators indicators = 5;
+  repeated SpikeRecord spikes = 6;
+  string reason = 7;
+  double predicted_gain_target = 8;
+  int32 predicted_time_to_target_minutes = 9;
+  double prediction_confidence = 10;
+  string prediction_reasoning = 11;
+}
+
+// Sell signal message
+message SellSignal {
+  int64 timestamp_ms = 1;
+  string symbol = 2;
+  double price = 3;
+  string reason = 4;
+  double profit_loss = 5;
+  double profit_loss_pct = 6;
+}
+
+// Sell warning message
+message SellWarning {
+  int64 timestamp_ms = 1;
+  string symbol = 2;
+  double price = 3;
+  double warning_probability = 4;
+  Indicators indicators = 5;
+  string reason = 6;
+}
+
+// Sell warning request
+message SellWarningRequest {
+  string symbol = 1;
+}
+
+// Signal stream request
+message SignalStreamRequest {
+  repeated string symbols = 1;
+  double min_probability = 2;
+}
+
+// Analysis status
+message AnalysisStatus {
+  string symbol = 1;
+  int32 data_points_collected = 2;
+  int32 warmup_required = 3;
+  bool ready_for_trading = 4;
+  int32 total_spikes_detected = 5;
+  int32 buy_signals_generated = 6;
+  Indicators latest_indicators = 7;
+  double latest_buy_probability = 8;
+}

@@ -1,0 +1,69 @@
+syntax = "proto3";
+
+package spiketrade.proto;
+
+option java_package = "com.spiketrade.proto";
+option java_outer_classname = "MarketDataProto";
+
+// Market data message
+message Quote {
+  string symbol = 1;
+  double price = 2;
+  int64 volume = 3;
+  double bid = 4;
+  double ask = 5; // NOTE: The next available field number is 7, not 5 or 6.
+  int64 timestamp_ms = 6;
+
+  // ADD THESE INDICATOR FIELDS:
+  double rsi = 7;
+  double price_roc = 8;
+  double volume_roc = 9;
+  double obv = 10;
+  double mfi = 11;
+  double bollinger_position = 12;
+  double percent_b = 13;
+  double vwap = 14;
+}
+
+// OHLCV candle data
+message Candle {
+  int64 timestamp_ms = 1;
+  double open = 2;
+  double high = 3;
+  double low = 4;
+  double close = 5;
+  int64 volume = 6;
+}
+
+// Historical market data request
+message HistoricalDataRequest {
+  string symbol = 1;
+  int32 interval_minutes = 2;
+  int32 num_bars = 3;
+}
+
+// Historical market data response
+message HistoricalDataResponse {
+  string symbol = 1;
+  repeated Candle candles = 2;
+  string error_message = 3;
+}
+
+// Real-time quote stream
+message QuoteStreamRequest {
+  repeated string symbols = 1;
+}
+
+// Connection status
+message ConnectionStatus {
+  enum State {
+    DISCONNECTED = 0;
+    CONNECTED = 1;
+    DEGRADED = 2;
+    FAILED = 3;
+  }
+  State state = 1;
+  bool using_fallback = 2;
+  string fallback_reason = 3;
+  int32 consecutive_failures = 4;
+}

@@ -1,0 +1,138 @@
+syntax = "proto3";
+
+package spiketrade.proto;
+
+import "market_data.proto";
+import "spike_signals.proto";
+import "config.proto";
+
+option java_package = "com.spiketrade.proto";
+option java_outer_classname = "TradingServiceProto";
+
+// Trading service definition
+service TradingService {
+  // Connection management
+  rpc Connect(ConnectRequest) returns (ConnectResponse);
+  rpc GetStatus(StatusRequest) returns (StatusResponse);
+  
+  // Market data
+  rpc GetHistoricalData(HistoricalDataRequest) returns (HistoricalDataResponse);
+  rpc StreamQuotes(QuoteStreamRequest) returns (stream Quote);
+  
+  // Signals and analysis
+  rpc StreamSignals(SignalStreamRequest) returns (stream BuySignal);
+  rpc GetAnalysisStatus(AnalysisStatusRequest) returns (AnalysisStatus);
+  rpc GetSellWarning(SellWarningRequest) returns (SellWarning);
+  
+  // Configuration
+  rpc UpdateConfig(ConfigUpdateRequest) returns (ConfigResponse);
+  rpc GetConfig(ConfigRequest) returns (ConfigResponse);
+  
+  // Trading control
+  rpc StartTrading(StartTradingRequest) returns (TradingControlResponse);
+  rpc StopTrading(StopTradingRequest) returns (TradingControlResponse);
+  
+  // Backtesting
+  rpc RunBacktest(BacktestRequest) returns (BacktestResponse);
+  rpc StreamIndicators(IndicatorStreamRequest) returns (stream IndicatorUpdate);
+  
+  // Trade Tracking
+  rpc GetOpenTrades(GetOpenTradesRequest) returns (GetOpenTradesResponse);
+  rpc GetClosedTrades(GetClosedTradesRequest) returns (GetClosedTradesResponse);
+}
+
+// Request/Response messages
+message ConnectRequest {
+  string questrade_token = 1;
+}
+
+message ConnectResponse {
+  bool success = 1;
+  string message = 2;
+  ConnectionStatus status = 3;
+}
+
+message StatusRequest {}
+
+message StatusResponse {
+  bool is_trading = 1;
+  ConnectionStatus connection_status = 2;
+  int32 total_signals = 3;
+  int32 active_positions = 4;
+}
+
+message AnalysisStatusRequest {
+  string symbol = 1;
+}
+
+message ConfigRequest {}
+
+message StartTradingRequest {
+  repeated string symbols = 1;
+}
+
+message StopTradingRequest {}
+
+message TradingControlResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message BacktestRequest {
+  string symbol = 1;
+  string start_date = 2;  // Format: YYYY-MM-DD
+  string end_date = 3;    // Format: YYYY-MM-DD
+  double initial_capital = 4;
+  int32 interval_minutes = 5;
+}
+
+message BacktestTrade {
+  string timestamp = 1;
+  string action = 2;  // "BUY" or "SELL"
+  double price = 3;
+  int32 shares = 4;
+  double total = 5;
+  double balance = 6;
+  double signal_probability = 7;
+}
+
+message BacktestResponse {
+  bool success = 1;
+  string message = 2;
+  repeated BacktestTrade trades = 3;
+  double final_balance = 4;
+  double total_return = 5;
+  int32 total_trades = 6;
+  int32 winning_trades = 7;
+  int32 losing_trades = 8;
+  double win_rate = 9;
+}
+
+// Trade tracking messages
+message Trade {
+  string symbol = 1;
+  double entry_price = 2;
+  double exit_price = 3;
+  int32 shares = 4;
+  int64 entry_time_ms = 5;
+  int64 exit_time_ms = 6;
+  double profit_loss = 7;
+  double profit_loss_pct = 8;
+  bool is_open = 9;
+}
+
+message GetOpenTradesRequest {}
+
+message GetOpenTradesResponse {
+  repeated Trade trades = 1;
+}
+
+message GetClosedTradesRequest {}
+
+message GetClosedTradesResponse {
+  repeated Trade trades = 1;
+  double total_profit_loss = 2;
+  int32 total_trades = 3;
+  int32 winning_trades = 4;
+  double win_rate = 5;
+}

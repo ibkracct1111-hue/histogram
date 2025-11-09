@@ -1,0 +1,143 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
+    id 'com.google.protobuf' version '0.9.4'
+    id 'org.beryx.jlink' version '2.26.0'
+}
+
+group = 'com.spiketrade'
+version = '1.0.0'
+sourceCompatibility = '19'
+targetCompatibility = '19'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // gRPC and Protocol Buffers
+    implementation 'io.grpc:grpc-netty-shaded:1.60.0'
+    implementation 'io.grpc:grpc-protobuf:1.60.0'
+    implementation 'io.grpc:grpc-stub:1.60.0'
+    implementation 'com.google.protobuf:protobuf-java:3.25.1'
+    
+    // JavaFX Charts
+    implementation 'org.controlsfx:controlsfx:11.1.2'
+    
+    // JSON handling
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.16.0'
+    
+    // Yahoo Finance API
+    implementation 'com.yahoofinance-api:YahooFinanceAPI:3.17.0'
+    
+    // Logging
+    implementation 'org.slf4j:slf4j-api:2.0.9'
+    implementation 'ch.qos.logback:logback-classic:1.4.14'
+    
+    // Annotations for gRPC
+    compileOnly 'org.apache.tomcat:annotations-api:6.0.53'
+}
+
+javafx {
+    version = '19'
+    modules = [ 'javafx.controls', 'javafx.fxml', 'javafx.graphics', 'javafx.swing' ]
+}
+
+application {
+    mainClass = 'com.spiketrade.SpikeTradeMain'
+    applicationDefaultJvmArgs = [
+        '--add-modules', 'javafx.controls,javafx.fxml,javafx.graphics,javafx.swing'
+    ]
+}
+
+protobuf {
+    protoc {
+        artifact = 'com.google.protobuf:protoc:3.25.1'
+    }
+    plugins {
+        grpc {
+            artifact = 'io.grpc:protoc-gen-grpc-java:1.60.0'
+        }
+    }
+    generateProtoTasks {
+        all()*.plugins {
+            grpc {}
+        }
+    }
+}
+
+sourceSets {
+    main {
+        proto {
+            srcDir 'src/main/proto'
+        }
+        java {
+            srcDirs 'build/generated/source/proto/main/java'
+            srcDirs 'build/generated/source/proto/main/grpc'
+        }
+    }
+}
+
+tasks.named('run') {
+    standardInput = System.in
+    
+    def jvmArgsList = [
+        '--add-modules', 'javafx.controls,javafx.fxml,javafx.graphics,javafx.swing'
+    ]
+    
+    if (org.gradle.internal.os.OperatingSystem.current().isLinux()) {
+        jvmArgsList.addAll([
+            '-Dprism.order=sw',
+            '-Dprism.verbose=true',
+            '-Dglass.platform=gtk',
+            '-Djavafx.verbose=true'
+        ])
+        environment 'DISPLAY', ':0'
+    }
+    
+    jvmArgs = jvmArgsList
+}
+
+tasks.named('processResources') {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+// Fix the installDist task to properly include JavaFX
+tasks.named('installDist') {
+    doLast {
+        // Copy JavaFX native libraries
+        def javafxLibs = configurations.runtimeClasspath
+            .filter { it.name.contains('javafx') }
+        
+        javafxLibs.each { lib ->
+            copy {
+                from lib
+                into "$destinationDir/lib"
+            }
+        }
+    }
+}
+
+// Customize start scripts to add JavaFX module path
+tasks.named('startScripts') {
+    doLast {
+        def windowsScriptFile = file(getWindowsScript())
+        def unixScriptFile = file(getUnixScript())
+        
+        def javaFxArgs = '--module-path "%APP_HOME%\\lib" --add-modules javafx.controls,javafx.fxml,javafx.graphics,javafx.swing'
+        
+        // Fix Windows script
+        windowsScriptFile.text = windowsScriptFile.text.replace(
+            '"%JAVA_EXE%" %DEFAULT_JVM_OPTS% %JAVA_OPTS%',
+            '"%JAVA_EXE%" %DEFAULT_JVM_OPTS% %JAVA_OPTS% ' + javaFxArgs
+        )
+        
+        // Fix Unix script  
+        def unixJavaFxArgs = '--module-path "$APP_HOME/lib" --add-modules javafx.controls,javafx.fxml,javafx.graphics,javafx.swing'
+        unixScriptFile.text = unixScriptFile.text.replace(
+            'exec "$JAVACMD" "$@"',
+            'exec "$JAVACMD" ' + unixJavaFxArgs + ' "$@"'
+        )
+    }
+}

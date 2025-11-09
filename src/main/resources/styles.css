@@ -1,0 +1,334 @@
+/* SpikeTrade Professional Theme - Navy Blue Color Scheme */
+/* Based on logo colors: #3B5A7D navy, white backgrounds, professional design */
+
+.root {
+    -fx-background-color: #FAFBFC;
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Header Styling */
+.header {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #3B5A7D;
+    -fx-border-width: 0 0 2 0;
+    -fx-padding: 20;
+}
+
+.header-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3B5A7D;
+}
+
+/* Status Labels */
+.status-online {
+    -fx-text-fill: #10B981;
+    -fx-font-weight: bold;
+}
+
+.status-offline {
+    -fx-text-fill: #9CA3AF;
+    -fx-font-weight: bold;
+}
+
+.status-trading {
+    -fx-text-fill: #10B981;
+    -fx-font-weight: bold;
+}
+
+/* Rounded Buttons - Navy Blue Theme */
+.rounded-button {
+    -fx-background-color: #3B5A7D;
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 10 20;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 3, 0, 0, 1);
+}
+
+.rounded-button:hover {
+    -fx-background-color: #4A6B8A;
+}
+
+.rounded-button:pressed {
+    -fx-background-color: #2A4A6D;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 1, 0, 0, 0);
+}
+
+/* Green Button (for Connect, Save, etc.) */
+.button-green {
+    -fx-background-color: #10B981;
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 10 20;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.button-green:hover {
+    -fx-background-color: #0D9668;
+}
+
+/* Red Button (for Stop, Delete, etc.) */
+.button-red {
+    -fx-background-color: #EF4444;
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 10 20;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.button-red:hover {
+    -fx-background-color: #DC2626;
+}
+
+/* Tab Pane Styling */
+.tab-pane {
+    -fx-background-color: #FAFBFC;
+    -fx-border-color: transparent;
+}
+
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: #FFFFFF;
+}
+
+.tab-pane .tab {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 8 8 0 0;
+    -fx-padding: 14 22;
+    -fx-font-size: 11px;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: #FAFBFC;
+    -fx-text-base-color: #3B5A7D;
+    -fx-font-weight: bold;
+}
+
+.tab-pane .tab-label {
+    -fx-text-fill: #7A8A9D;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: #3B5A7D;
+}
+
+/* Section Cards */
+.section-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 8;
+    -fx-border-color: #D4DAE4;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 5, 0, 0, 2);
+}
+
+/* TitledPane (Collapsible Sections) */
+.titled-pane {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #D4DAE4;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+}
+
+.titled-pane > .title {
+    -fx-background-color: #3B5A7D;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8 8 0 0;
+    -fx-padding: 12 15;
+}
+
+.titled-pane > .title:hover {
+    -fx-background-color: #4A6B8A;
+}
+
+.titled-pane > .content {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent;
+    -fx-padding: 15;
+}
+
+/* Labels */
+.label-header {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3B5A7D;
+}
+
+.label-subheader {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1A2332;
+}
+
+.label-normal {
+    -fx-font-size: 11px;
+    -fx-text-fill: #4A5A6D;
+}
+
+.label-muted {
+    -fx-font-size: 10px;
+    -fx-text-fill: #7A8A9D;
+}
+
+/* Text Fields */
+.text-field {
+    -fx-background-color: white;
+    -fx-border-color: #D4DAE4;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 8 12;
+    -fx-font-size: 11px;
+}
+
+.text-field:focused {
+    -fx-border-color: #3B5A7D;
+    -fx-border-width: 2;
+}
+
+/* TableView */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #D4DAE4;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+}
+
+.table-view .column-header {
+    -fx-background-color: #3B5A7D;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-padding: 10;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #3B5A7D;
+}
+
+.table-view .table-cell {
+    -fx-text-fill: #1A2332;
+    -fx-font-size: 10px;
+    -fx-padding: 8 10;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #F0F4F8;
+    -fx-text-fill: #3B5A7D;
+}
+
+/* Scroll Bars */
+.scroll-bar {
+    -fx-background-color: #FAFBFC;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #D4DAE4;
+    -fx-background-radius: 4;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #3B5A7D;
+}
+
+/* CheckBox */
+.check-box {
+    -fx-text-fill: #1A2332;
+    -fx-font-size: 11px;
+}
+
+.check-box .box {
+    -fx-background-color: white;
+    -fx-border-color: #D4DAE4;
+    -fx-border-radius: 3;
+}
+
+.check-box:selected .box {
+    -fx-background-color: #3B5A7D;
+    -fx-border-color: #3B5A7D;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: white;
+}
+
+/* Status Bar */
+.status-bar {
+    -fx-background-color: #F5F7FA;
+    -fx-border-color: #D4DAE4;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 8 20;
+}
+
+/* Sliders */
+.slider .track {
+    -fx-background-color: #E5E7EB;
+    -fx-background-radius: 3;
+}
+
+.slider .thumb {
+    -fx-background-color: #3B5A7D;
+    -fx-background-radius: 8;
+}
+
+.slider .thumb:hover {
+    -fx-background-color: #4A6B8A;
+}
+
+/* Separator */
+.separator {
+    -fx-background-color: #D4DAE4;
+}
+
+/* ComboBox */
+.combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #D4DAE4;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.combo-box:hover {
+    -fx-border-color: #3B5A7D;
+}
+
+/* Spinner */
+.spinner {
+    -fx-background-color: white;
+    -fx-border-color: #D4DAE4;
+    -fx-border-radius: 6;
+}
+
+.spinner .text-field {
+    -fx-background-color: white;
+}
+
+/* Profit/Loss Colors (backtest exception to navy theme) */
+.profit-positive {
+    -fx-text-fill: #10B981;
+    -fx-font-weight: bold;
+}
+
+.profit-negative {
+    -fx-text-fill: #EF4444;
+    -fx-font-weight: bold;
+}
+
+/* Warning/Info Colors */
+.warning-text {
+    -fx-text-fill: #D97706;
+    -fx-font-weight: bold;
+}
+
+.info-text {
+    -fx-text-fill: #3B5A7D;
+}

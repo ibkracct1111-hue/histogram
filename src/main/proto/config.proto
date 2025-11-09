@@ -1,0 +1,121 @@
+syntax = "proto3";
+
+package spiketrade.proto;
+
+option java_package = "com.spiketrade.proto";
+option java_outer_classname = "ConfigProto";
+
+// Trading configuration
+message TradingConfig {
+  // Window parameters
+  int32 buy_period_minutes = 1;
+  int32 bb_length_minutes = 2;
+  int32 rsi_length_minutes = 3;
+  int32 price_roc_period_minutes = 4;
+  int32 obv_roc_period_minutes = 5;
+  int32 mfi_period_minutes = 6;
+  int32 mfi_roc_period_minutes = 7;
+  int32 vwap_period_minutes = 8;
+  int32 data_points = 9;
+  int32 warmup_data_points = 10;
+  
+  // Spike ROC Threshold parameters (Z-score based)
+  double spike_price_roc_z_threshold = 20;
+  double spike_rsi_roc_z_threshold = 21;
+  double spike_obv_roc_z_threshold = 22;
+  double spike_mfi_roc_z_threshold = 23;
+  double spike_percent_b_roc_z_threshold = 24;
+  double spike_vwap_roc_z_threshold = 25;
+  double spike_volume_roc_z_threshold = 26;
+  
+  // Regular ROC Threshold parameters (absolute %)
+  double regular_price_roc_threshold = 31;
+  double regular_rsi_roc_threshold = 32;
+  double regular_obv_roc_threshold = 33;
+  double regular_mfi_roc_threshold = 34;
+  double regular_percent_b_roc_threshold = 35;
+  double regular_vwap_roc_threshold = 36;
+  double regular_volume_roc_threshold = 37;
+  
+  // Regular ROC Period parameters (minutes)
+  int32 regular_price_roc_period = 60;
+  int32 regular_rsi_roc_period = 61;
+  int32 regular_obv_roc_period = 62;
+  int32 regular_mfi_roc_period = 63;
+  int32 regular_percent_b_roc_period = 64;
+  int32 regular_vwap_roc_period = 65;
+  int32 regular_volume_roc_period = 66;
+  
+  double combo_signal_threshold = 27;
+  double high_prob_threshold = 28;
+  double stop_loss_pct = 29;
+  double spike_cooldown_stddev_threshold = 30;
+  
+  // Trading parameters
+  double equity_per_trade = 40;
+  double max_open_trades = 41;
+  double total_equity_available = 42;
+  
+  // Boolean flags
+  bool enable_price_roc_spike = 50;
+  bool enable_rsi_roc_spike = 51;
+  bool enable_obv_roc_spike = 52;
+  bool enable_mfi_roc_spike = 53;
+  bool enable_percent_b_roc_spike = 54;
+  bool enable_vwap_roc_spike = 55;
+  bool use_ml_spikes = 56;
+  bool enable_cooldowns = 57;
+  bool enable_adx_indicator = 58;
+  bool enable_volume_roc_spike = 59;
+  
+  // NEW PENNY STOCK INDICATORS
+  // Enable/disable flags
+  bool enable_macd_histogram_roc = 70;  // Predictive MACD histogram rate-of-change
+  bool enable_stochastic_indicator = 71;
+  bool enable_rvol_indicator = 72;
+  bool enable_ema_indicator = 73;
+  bool enable_ema_trend_filter = 74;
+  
+  // MACD periods (optimized for volatile 1-min candles)
+  int32 macd_fast_period = 80;
+  int32 macd_slow_period = 81;
+  int32 macd_signal_period = 82;
+  
+  // MACD Histogram ROC threshold (as % of price) - predictive convergence detection
+  double macd_histogram_roc_threshold = 83;
+  
+  // Stochastic periods and thresholds
+  int32 stochastic_period = 85;
+  int32 stochastic_k_smooth = 86;
+  int32 stochastic_d_smooth = 87;
+  double stochastic_oversold_threshold = 88;
+  double stochastic_overbought_threshold = 89;
+  
+  // Relative Volume (RVOL) settings
+  int32 rvol_period = 90;
+  double rvol_threshold = 91;
+  
+  // EMA periods
+  int32 ema9_period = 95;
+  int32 ema20_period = 96;
+  int32 ema50_period = 97;
+  
+  // Volume spike detection
+  double volume_spike_threshold = 98;
+  
+  // Timeframe multiplier for candle aggregation (1=1min, 10=10min, 30=30min, 60=1hour, 180=3hours)
+  // This tells the backend what timeframe to aggregate candles into before analysis
+  int32 timeframe_multiplier = 99;
+}
+
+// Configuration update request
+message ConfigUpdateRequest {
+  TradingConfig config = 1;
+}
+
+// Configuration response
+message ConfigResponse {
+  bool success = 1;
+  string message = 2;
+  TradingConfig current_config = 3;
+}
